@@ -1,0 +1,15 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1775698619
+::res://observations/::1775698551
+PROOF_OF_CONCEPT_capsule_run1.log::TextFile::-1::1775698264::0::1::::<><><>0<>0<><>::
+session_2026-04-08_194937.log::TextFile::-1::1775695938::0::1::::<><><>0<>0<><>::
+session_2026-04-08_195448.log::TextFile::-1::1775696459::0::1::::<><><>0<>0<><>::
+session_2026-04-08_200406.log::TextFile::-1::1775696715::0::1::::<><><>0<>0<><>::
+session_2026-04-08_200708.log::TextFile::-1::1775698363::0::1::::<><><>0<>0<><>::
+::res://scenes/::1775698328
+main.tscn::PackedScene::-1::1775698328::0::1::::<><><>0<>0<><>::res://scripts/GameLoop.cs<>res://scripts/BodyController.cs
+main_capsule_backup.tscn::PackedScene::-1::1775698278::0::1::::<><><>0<>0<><>::res://scripts/GameLoop.cs<>res://scripts/BodyController.cs
+::res://scripts/::1775698584
+BodyController.cs::CSharpScript::6864795706207479736::1775698363::0::1::::<>RigidBody3D<><>0<>0<><>::
+BrainInterface.cs::CSharpScript::7744715642830330788::1775698392::0::1::::<><><>0<>0<><>::
+GameLoop.cs::CSharpScript::4606684342091414710::1775698584::0::1::::<>Node<><>0<>0<><>::

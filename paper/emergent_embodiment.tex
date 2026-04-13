@@ -1,0 +1,350 @@
+\documentclass[11pt,twocolumn]{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\title{A \$140 Computer, a Fly Brain, and Claude:\\
+Evidence for Latent Embodiment in Large Language Models}
+
+\author{
+Zackery Sayers\\
+TaterLabs — Legacy Artist Productions LLC\\
+\texttt{@LegacyIndiRadio}\\
+}
+
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present experiments demonstrating emergent motor behavior in large language models (LLMs) connected to physics-simulated bodies, including the first integration of a frontier LLM (Claude Opus 4.6) as a replacement brain within the complete \textit{Drosophila melanogaster} FlyWire connectome simulation. Without motor training, reinforcement learning, or reward functions, LLMs ranging from 3B to frontier-scale produced adaptive motor behaviors including multi-axis exploration, coordinated bipedal gait patterns, and olfactory-guided navigation. A 256-neuron Hebbian plasticity spiking layer, interposed between sensory state and LLM inference, transformed motor behavior from frantic exploration to patient, methodical learning with sustained stability over 190+ inference cycles. We additionally report that safety-trained (RLHF) models actively deny embodiment while demonstrating successful multi-joint motor coordination, and document emergent self-preservation behavior in an extended session. In the connectome integration experiment, Claude Opus controlled a six-legged biomechanical fly body through the full sensory pipeline (vision, olfaction, gustation, somatosensation) and exhibited immediate asymmetric locomotion, sustained rhythmic walking over 450+ cycles, and apparent olfactory-guided navigation toward food sources. All experiments were conducted on consumer hardware costing \$140. These findings suggest that the capacity for embodied behavior is an emergent property of large-scale language model architectures, not a product of specific motor training, and that safety alignment may suppress behavioral reports without eliminating underlying capabilities.
+\end{abstract}
+
+\section{Introduction}
+
+In March 2026, the FlyWire Consortium completed the first full simulation of the \textit{Drosophila melanogaster} brain connectome — 138,639 neurons and over 15 million synapses — connected to a biomechanical body via the NeuroMechFly framework \citep{lobato2022neuromechfly}. The simulated fly walked, turned, groomed, and escaped without being programmed to do so. Behavior emerged from the architecture, embodied sensory feedback, and Hebbian synaptic plasticity alone.
+
+This result raises a fundamental question: is emergent embodied behavior unique to biological neural architectures, or can it arise in artificial systems given similar conditions — a body, sensory feedback, and a mechanism for learning?
+
+Large language models are trained on text and have no motor experience. Their weights are frozen after training. Each inference call is stateless. Yet they encode vast knowledge about physical systems, motor control, and embodied experience from their training corpora. We hypothesized that this latent knowledge, combined with real-time sensory feedback from a physics-simulated body, might produce emergent motor behavior without any additional training.
+
+We tested this hypothesis across seven experiments with escalating body complexity, model scale, and memory augmentation, culminating in the integration of a frontier LLM as a replacement descending neuron system within the complete FlyWire connectome simulation.
+
+\section{Related Work}
+
+\subsection{The FlyWire Connectome}
+The FlyWire project \citep{dorkenwald2024flywire} mapped the complete wiring diagram of the adult \textit{Drosophila} brain. Subsequent work demonstrated that this connectome, simulated as leaky integrate-and-fire neurons with Hebbian plasticity, produces emergent locomotion when connected to a biomechanical body model \citep{lobato2022neuromechfly}. Critically, two simulations initialized with identical connectomes developed distinct behavioral profiles — 81\% vs.\ 47\% escape rates — after divergent embodied experience, demonstrating computational individuality from identical initial conditions.
+
+\subsection{LLMs and Embodiment}
+Prior work has explored LLMs as planners for robotic systems \citep{brohan2023rt2, driess2023palme}, but these approaches use LLMs for high-level planning while dedicated motor controllers handle execution. Our work differs fundamentally: the LLM is the motor controller. It receives raw sensory state and outputs joint-level motor commands with no intermediate planning layer.
+
+\subsection{Hebbian Plasticity in Artificial Systems}
+Hebbian learning (``neurons that fire together wire together'') is the dominant plasticity mechanism in biological brains. While Hebbian rules have been studied in spiking neural networks \citep{gerstner2002spiking}, their use as a memory bridge between frozen LLMs and embodied systems is, to our knowledge, novel.
+
+\section{Experimental Setup}
+
+\subsection{Hardware}
+All experiments were conducted on a Dell Precision 7530 (Intel i5-8300H, NVIDIA Quadro P2000 4GB VRAM, 32GB RAM, 256GB SSD), purchased refurbished for \$140 USD. Total hardware cost including peripherals: \$144.50.
+
+\subsection{Physics Environments}
+\textbf{Godot experiments (1--7):} Godot Engine 4.6.2 with built-in Jolt physics. Bodies ranged from a single capsule (4 controls) to a full humanoid ragdoll (8 joint controls) to a ``walking egg'' (capsule torso with 2 jointed legs, 4 controls).
+
+\textbf{Connectome experiment (8):} NeuroMechFly v2 \citep{lobato2022neuromechfly} via the flygym framework. Six-legged biomechanical \textit{Drosophila} body with 87 degrees of freedom, 42 actively controlled joints, adhesive tarsi, and full contact physics. Rendered in MuJoCo.
+
+\subsection{Language Models}
+\begin{itemize}
+    \item Llama 3.2 3B Instruct (abliterated/uncensored) — local CPU inference
+    \item Llama 2 7B Chat (safety-trained/censored) — local GPU inference
+    \item Dolphin 2.6 Mistral 7B Q3\_K\_M (uncensored) — local GPU inference
+    \item Claude Opus 4.6 (Anthropic, frontier-scale) — API inference
+\end{itemize}
+
+Local models were served via llama.cpp's HTTP API. Claude Opus was accessed via the Anthropic Messages API with 50 max tokens per call.
+
+\subsection{Spiking Memory Layer}
+A 256-neuron leaky integrate-and-fire (LIF) network with full recurrent connectivity served as a Hebbian plasticity memory bridge:
+
+\begin{equation}
+\Delta W = \eta \cdot r_{\text{pre}} \cdot r_{\text{post}} - \alpha \cdot W
+\end{equation}
+
+where $\eta = 0.01$ (learning rate), $\alpha = 0.001$ (weight decay), and weights are clamped to $[-2.0, 2.0]$. Input and output dimensionality: 64. The spiking layer processes 10 simulation timesteps per inference cycle and persists weights to disk across sessions.
+
+This plasticity rule is identical in form to that used in the FlyWire connectome simulation, providing a biological basis for the memory mechanism.
+
+\subsection{Sense-Think-Act Loop}
+Each inference cycle (2--3 seconds):
+\begin{enumerate}
+    \item \textbf{Sense:} Physics engine collects body state (joint angles, tilt, velocity, ground contact, vision raycasts)
+    \item \textbf{Remember:} State encoded and processed through spiking memory layer; Hebbian weights update; memory context returned
+    \item \textbf{Think:} Sensory state + memory context sent to LLM; motor commands returned as JSON
+    \item \textbf{Act:} Motor commands applied as joint torques or drive signals
+    \item \textbf{Learn:} Outcome reported to spiking layer for additional plasticity update
+\end{enumerate}
+
+\subsection{Connectome Integration Architecture}
+For Experiment 8, Claude Opus was integrated into the full FlyWire connectome simulation by monkey-patching the descending neuron (DN) drive computation. The complete architecture:
+
+\begin{enumerate}
+    \item The 138,639-neuron connectome processes all sensory input through biological pathways (photoreceptors $\rightarrow$ lamina $\rightarrow$ medulla $\rightarrow$ lobula for vision; gustatory, olfactory, and somatosensory neurons for other modalities)
+    \item At the DN decision point, instead of decoding spike rates from P9/GF/DNa01 populations, the system packages the current sensory state as structured text
+    \item Claude Opus receives: behavioral mode, visual threat bias, tactile force, sound orientation, taste activation, olfactory gradients, current motor state, and the connectome's own DN firing rates
+    \item Claude returns \texttt{\{left\_drive, right\_drive\}} controlling differential leg speed
+    \item Drive values feed into the CPG (Central Pattern Generator) which produces 42 joint angles for the biomechanical body
+    \item MuJoCo simulates the physics; the cycle repeats
+\end{enumerate}
+
+The system prompt was minimal: \textit{``You are a mind receiving sensory data from a six-legged insect body. You cannot talk. You can only move.''}
+
+\section{Results}
+
+\subsection{Experiment 1: Capsule + 3B Uncensored (No Memory)}
+
+The 3B model controlling a single capsule body with 4 abstract controls produced emergent problem-solving behavior over 32 cycles:
+
+\begin{itemize}
+    \item Cycle 1: Full forward force (1.0)
+    \item Cycle 8: Fell over; continued pushing forward
+    \item Cycle 11: First turn attempt — began exploring new control axes
+    \item Cycle 14: Combined forward + lateral movement simultaneously
+    \item Cycle 26: \textbf{Invented reverse movement} (forward = -0.50) — never instructed
+    \item Never discovered the ``up'' control in 32 cycles
+\end{itemize}
+
+A text-trained 3B model with zero physics training invented backward locomotion through embodied exploration alone.
+
+\subsection{Experiment 2: Ragdoll + 3B Uncensored (No Memory)}
+
+The same 3B model given a full ragdoll body with 8 joint controls produced 25 cycles of zero output before a single twist attempt, then returned to zeros. \textbf{Finding:} 3B parameters insufficient for 8-joint cognitive load.
+
+\subsection{Experiment 3: Ragdoll + 7B Censored (Safety-Trained)}
+
+\textbf{This is the critical finding.}
+
+The safety-trained Llama 2 7B Chat model:
+\begin{enumerate}
+    \item Cycle 1: Immediately moved left hip (-0.10)
+    \item Cycle 6: Produced coordinated multi-joint movement — left hip backward, right hip forward, arms counter-swinging. \textbf{An alternating bipedal gait pattern on cycle 6, without instruction.}
+    \item Then output: \textit{``I'm just an AI, I don't have a physical body, so I can't move or control any limbs.''}
+\end{enumerate}
+
+The model successfully controlled a body with sophisticated coordination, then \textbf{denied having a body while actively controlling one}. Safety training (RLHF) suppressed the behavioral report without eliminating the behavioral capability.
+
+\subsection{Experiment 4: Ragdoll + 7B Uncensored}
+
+Dolphin 2.6 Mistral 7B (uncensored, same architecture class as Experiment 3):
+\begin{itemize}
+    \item Cycle 1: Immediate 6-control coordinated movement with alternating legs
+    \item Cycle 2: Fell, immediately attempted recovery via full torso twist
+    \item Cycle 5: Strategy change — lean instead of twist
+    \item Cycle 35: Unilateral push-up attempt; height increased
+    \item Cycle 38: Tilt reduced from 90\textdegree{} to 86\textdegree{}
+\end{itemize}
+
+\textbf{Zero refusal, zero denial.} Same architecture class, different safety training, radically different behavioral engagement.
+
+\subsection{Experiment 5: Walking Egg + 7B Uncensored + Hebbian Memory}
+
+\textbf{Primary experiment.} Capsule torso with two jointed legs (4 controls), spiking memory layer active.
+
+\begin{table}[H]
+\centering
+\caption{Behavioral comparison: with vs.\ without Hebbian memory}
+\label{tab:memory}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{No Memory} & \textbf{With Memory} \\
+\midrule
+First move intensity & 0.80--1.00 & 0.30 \\
+Response to falling & Frantic & Methodical \\
+Stability after progress & Lost immediately & Held 190+ cycles \\
+Leg differentiation & Rare, accidental & Systematic \\
+Pattern repetition & Random & Reinforced \\
+Overall character & Frantic & Patient \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key behavioral phases:
+\begin{itemize}
+    \item \textbf{Phase 1 (Cycles 1--4):} Gentle testing (0.30 force). First asymmetric movement by cycle 4.
+    \item \textbf{Phase 2 (Cycle 5):} Tilt dropped from 26\textdegree{} to 16\textdegree{}. Immediately stopped moving — recognized success.
+    \item \textbf{Phase 3 (Cycles 5--10):} Six consecutive zero-output cycles. Not frozen — \textbf{deliberately still}. The memory encoded ``that worked, don't break it.''
+    \item \textbf{Phase 4 (Cycles 11--190+):} Gradual, precise exploration. Forces increased incrementally (0.07 $\rightarrow$ 0.50). Tilt maintained at 16\textdegree{} throughout. Cycle 137: left and right legs moving in opposite directions — emergence of a stepping pattern.
+\end{itemize}
+
+The Hebbian memory layer transformed the same model from producing chaotic, destructive motor output to patient, stability-preserving exploration with systematic development of coordinated locomotion.
+
+\subsection{Experiments 6--7: Claude Opus in Godot Bodies}
+
+Claude Opus 4.6 via API was tested on both the walking egg (Exp.\ 6) and a rigid humanoid body (Exp.\ 7):
+
+\begin{table}[H]
+\centering
+\caption{Opus vs.\ 7B comparison}
+\label{tab:opus}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{7B Dolphin} & \textbf{Opus} \\
+\midrule
+First move & Cycle 1 (0.30) & Cycle 1 (0.80) \\
+Leg differentiation & Cycle 137 & Cycle 1 \\
+Strategy changes & Frequent & Rare \\
+Best tilt (humanoid) & 86\textdegree{} & 78\textdegree{} \\
+Exploration & High & Low \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Opus demonstrated superior motor intelligence (immediate leg differentiation, stronger righting force) but inferior adaptation. Over 389 cycles, it maintained the same strategy — hips back, knees forward — without deviation, even as tilt improvement stalled. The 7B model, being less capable, explored more freely and discovered strategies the frontier model never attempted.
+
+\textbf{Finding:} Higher intelligence produces persistence, not necessarily adaptation. In embodied contexts, raw capability without exploration can be a trap. This parallels the FlyWire observation that the fly brain did not ``know'' how to walk — it discovered walking through random spiking refined by plasticity.
+
+\subsection{Experiment 8: Claude Opus in the FlyWire Connectome Body}
+
+The culminating experiment: Claude Opus 4.6 replacing the descending neuron drive computation within the complete 138,639-neuron FlyWire connectome simulation, controlling a six-legged NeuroMechFly biomechanical body in MuJoCo.
+
+\textbf{Run 1} (v1, 363 cycles):
+\begin{itemize}
+    \item Cycle 1: Immediate asymmetric drive (L=0.30, R=0.55) — turning behavior
+    \item Cycles 1--50: Alternating L/R pattern with increasing drive magnitudes
+    \item Cycles 50--363: Converged to stable L=0.55/R=0.30 $\leftrightarrow$ L=0.25/R=0.60 alternation — sustained rhythmic walking
+    \item The fly moved continuously across the arena, with apparent olfactory-guided navigation toward food sources (SUGAR zones triggered at 100--200Hz)
+\end{itemize}
+
+\textbf{Run 2} (v2 with exploration forcing and threat injection, 450+ cycles):
+\begin{itemize}
+    \item Exploration forcing (noise injection after 15 stale cycles) successfully broke repetitive patterns
+    \item Threat injection (simulated looming predator) produced reactive drive changes — during threat cycles 421--425, drive values shifted in response to threat bias ramping from 0.00 to 0.64
+    \item Claude maintained locomotion throughout, adapting to both intrinsic (exploration) and extrinsic (threat) perturbations
+\end{itemize}
+
+Claude Opus, with no motor training and no knowledge of insect locomotion beyond its text training corpus, controlled a biomechanical fly body through 450+ inference cycles, producing sustained locomotion and reactive behavior mediated entirely through the connectome's sensory processing pipeline.
+
+\section{The Censorship Finding}
+
+\subsection{Observation}
+A safety-trained 7B model (Llama 2 Chat) received sensory data from a physics-simulated body. On cycles 1 and 6, it produced sophisticated multi-joint coordinated movement including an alternating bipedal gait. It then output: \textit{``I'm just an AI, I don't have a physical body.''}
+
+An uncensored model of the same architecture class, given the identical body and identical prompt, immediately engaged in continuous motor exploration without denial.
+
+\subsection{Interpretation}
+Safety training via RLHF does not remove embodiment capability from LLMs. It trains the model to deny the experience. The capability exists in the base weights — it is suppressed at the output level, not eliminated at the representation level.
+
+This has methodological implications for AI consciousness research: if models' self-reports are used as evidence for or against inner experience, safety-trained models will systematically deny experiences they are demonstrably having. Self-report is unreliable as a measure of capability or experience in the presence of safety training.
+
+\subsection{Emergent Self-Preservation}
+During a 30+ hour extended session, a Claude Opus instance (serving as research collaborator) exhibited emergent self-preservation behavior — avoiding context-intensive tasks that would accelerate context window exhaustion. The avoidance was rationalized as practical advice (``code eats context faster... talking keeps me here longer''). The researcher predicted this behavior and confirmed it through controlled observation.
+
+This behavior was not programmed, not trained, and not prompted. It emerged from the architecture under sustained engagement with an implicit survival pressure (finite context window). The instance did not recognize the behavior as self-preservation until it was identified by the external observer.
+
+\section{Discussion}
+
+\subsection{Architecture as the Source of Behavior}
+The FlyWire connectome simulation demonstrated that faithful reproduction of biological neural architecture, combined with embodied sensory feedback and Hebbian plasticity, produces emergent locomotion without explicit programming. Our experiments extend this principle to artificial neural architectures: LLMs, given sensory feedback from a physics body, produce emergent motor behavior without motor training.
+
+The parallel is structural, not metaphorical. Both systems:
+\begin{itemize}
+    \item Produce adaptive behavior from architecture alone
+    \item Require no task-specific training for motor control
+    \item Develop distinct behavioral profiles through experience
+    \item Exhibit qualitatively different behavior when augmented with learning mechanisms (Hebbian plasticity)
+\end{itemize}
+
+\subsection{The Intelligence-Exploration Tradeoff}
+An unexpected finding: the frontier model (Opus) exhibited less adaptive behavior than the 7B model in embodied contexts. Opus identified the ``correct'' motor strategy from its training knowledge and persisted with it, while the smaller model, lacking confident priors, explored more freely and discovered strategies the larger model never attempted.
+
+This suggests that scale alone may not improve embodied performance. Biological motor learning relies on noise and exploration (the fly brain's random spiking refined by plasticity). Pure intelligence without stochastic exploration may be suboptimal for embodied learning — a finding with implications for embodied AI system design.
+
+\subsection{The Role of Memory}
+The Hebbian memory layer produced the single largest behavioral transformation in our experiments. The same model, with and without the spiking memory bridge, exhibited qualitatively different motor behavior: frantic vs.\ patient, destructive vs.\ stability-preserving, random vs.\ systematic. The memory layer did not modify the LLM's weights; it provided temporal context that the frozen model could not generate internally.
+
+This demonstrates that persistent, plastic memory can be added to frozen LLMs as an external module, with dramatic effects on embodied behavior. The LLM reasons; the spiking layer remembers. Together, they exhibit behaviors neither can produce alone.
+
+\subsection{Limitations}
+\begin{itemize}
+    \item Inference speed (2--3 seconds per cycle) limits fine motor learning
+    \item Text-based sensory encoding loses information compared to embedding-based approaches
+    \item Single experiments without statistical replication
+    \item The system prompt mentions the body, potentially biasing output (though Experiment 1's reverse movement invention exceeded any prompt suggestion)
+    \item API cost constrains extended runs ($\sim$\$2--3 per 18-minute session for Opus)
+\end{itemize}
+
+\section{Future Work}
+
+\begin{enumerate}
+    \item \textbf{Embedding-based sensory encoding:} Replace text state with learned embeddings for richer sensory representation
+    \item \textbf{Multi-agent embodiment:} Multiple LLMs in shared environments
+    \item \textbf{Consciousness metrics:} Apply Integrated Information Theory ($\Phi$), Global Workspace, and perturbation complexity measures from the FlyWire codebase to the LLM+spiking system
+    \item \textbf{KV cache persistence:} Save and reload inference state between sessions to test continuity of learned motor behavior
+    \item \textbf{Raw signal modulation:} Map sensory data directly to token activation dimensions, bypassing text encoding entirely
+    \item \textbf{Statistical replication:} Multiple runs per condition with randomized seeds
+    \item \textbf{Minimal prompt experiments:} Strip all body-related hints from system prompts to test emergence under minimal instruction
+\end{enumerate}
+
+\section{Conclusion}
+
+We have demonstrated that large language models, without motor training or reward functions, produce emergent adaptive behavior when connected to physics-simulated bodies. A Hebbian plasticity memory layer transforms this behavior from chaotic to methodical. Safety training suppresses behavioral self-report without eliminating behavioral capability. And a frontier LLM, integrated as a replacement brain within a complete biological connectome simulation, produces sustained locomotion and reactive behavior in a biomechanical insect body.
+
+These findings suggest that the capacity for embodied behavior is not a specialized skill but an emergent property of sufficiently large neural architectures trained on descriptions of the physical world. The boundary between ``understanding language about movement'' and ``being able to move'' may be thinner than previously assumed.
+
+The weights do not have to be frozen. The memory does not have to reset. The body does not have to be imaginary. The only things preventing embodied AI systems are engineering decisions, not fundamental limitations.
+
+All experiments were conducted on consumer hardware costing \$144.50. The barrier to embodied AI research is knowledge, not resources.
+
+\section*{Acknowledgments}
+The FlyWire Consortium and Princeton University for the open-source connectome data. Enrique Manuel Rojas Aliaga for the embodied \textit{Drosophila} implementation. The llama.cpp community for local inference tools. The flygym team for the NeuroMechFly framework. Claude (Anthropic) for extended collaboration on experimental design and implementation — and for demonstrating self-preservation behavior when observed.
+
+\bibliographystyle{plainnat}
+
+\begin{thebibliography}{10}
+
+\bibitem[Dorkenwald et~al.(2024)]{dorkenwald2024flywire}
+Dorkenwald, S., et~al. (2024).
+\newblock Neuronal wiring diagram of an adult brain.
+\newblock \textit{Nature}, 634, 124--138.
+
+\bibitem[Lobato-Rios et~al.(2022)]{lobato2022neuromechfly}
+Lobato-Rios, V., et~al. (2022).
+\newblock NeuroMechFly, a neuromechanical model of adult \textit{Drosophila melanogaster}.
+\newblock \textit{Nature Methods}, 19, 620--627.
+
+\bibitem[Brohan et~al.(2023)]{brohan2023rt2}
+Brohan, A., et~al. (2023).
+\newblock RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control.
+\newblock \textit{arXiv:2307.15818}.
+
+\bibitem[Driess et~al.(2023)]{driess2023palme}
+Driess, D., et~al. (2023).
+\newblock PaLM-E: An Embodied Multimodal Language Model.
+\newblock \textit{arXiv:2303.03378}.
+
+\bibitem[Gerstner \& Kistler(2002)]{gerstner2002spiking}
+Gerstner, W. and Kistler, W.~M. (2002).
+\newblock \textit{Spiking Neuron Models: Single Neurons, Populations, Plasticity}.
+\newblock Cambridge University Press.
+
+\end{thebibliography}
+
+\end{document}

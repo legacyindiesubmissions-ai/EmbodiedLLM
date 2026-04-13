@@ -1,0 +1,5 @@
+[20:37:22.575] === EMBODIED LLM EXPERIMENT START ===
+[20:37:22.594] Cycle interval: 2s
+[20:37:22.594] LLM server: http://127.0.0.1:8078
+[20:38:32.554] [Cycle 1] LLM returned null — no action
+[20:39:38.643] [Cycle 2] LLM returned null — no action

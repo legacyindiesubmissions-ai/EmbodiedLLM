@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "THlvdnDl93YVL9tvQb0IbhWCRv9feLknBu4MTB291nRWQ9NXTT1M+4FQ8eyWlczLqdjVWhfWjosbVGx0qi7zWA==",
+  "success": true,
+  "projectFilePath": "/home/jjsako/EmbodiedLLM/project/EmbodiedLLM.csproj",
+  "expectedPackageFiles": [
+    "/home/jjsako/.nuget/packages/godot.sourcegenerators/4.6.2/godot.sourcegenerators.4.6.2.nupkg.sha512",
+    "/home/jjsako/.nuget/packages/godotsharp/4.6.2/godotsharp.4.6.2.nupkg.sha512",
+    "/home/jjsako/.nuget/packages/godotsharpeditor/4.6.2/godotsharpeditor.4.6.2.nupkg.sha512",
+    "/home/jjsako/.nuget/packages/newtonsoft.json/13.0.3/newtonsoft.json.13.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

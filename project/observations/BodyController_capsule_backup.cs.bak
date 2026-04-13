@@ -1,0 +1,115 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+
+/// <summary>
+/// Controls the ragdoll body. Collects sensory state and applies motor commands.
+/// </summary>
+public partial class BodyController : RigidBody3D
+{
+    // ── Sensory State ──
+    public Vector3 BodyPosition => GlobalPosition;
+    public Vector3 BodyVelocity => LinearVelocity;
+    public Vector3 AngularVel => AngularVelocity;
+    public bool OnGround { get; private set; }
+    public float TiltAngle { get; private set; }
+    public Vector3 TiltDirection { get; private set; }
+
+    // ── Raycasts for "vision" ──
+    private RayCast3D _rayForward;
+    private RayCast3D _rayLeft;
+    private RayCast3D _rayRight;
+    private RayCast3D _rayDown;
+
+    public override void _Ready()
+    {
+        // Create ground detection raycast
+        _rayDown = new RayCast3D();
+        _rayDown.TargetPosition = new Vector3(0, -2, 0);
+        _rayDown.Enabled = true;
+        AddChild(_rayDown);
+
+        // Forward vision
+        _rayForward = new RayCast3D();
+        _rayForward.TargetPosition = new Vector3(0, 0, -10);
+        _rayForward.Enabled = true;
+        AddChild(_rayForward);
+
+        // Left vision
+        _rayLeft = new RayCast3D();
+        _rayLeft.TargetPosition = new Vector3(-5, 0, -5);
+        _rayLeft.Enabled = true;
+        AddChild(_rayLeft);
+
+        // Right vision
+        _rayRight = new RayCast3D();
+        _rayRight.TargetPosition = new Vector3(5, 0, -5);
+        _rayRight.Enabled = true;
+        AddChild(_rayRight);
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        // Ground detection
+        OnGround = _rayDown.IsColliding();
+
+        // Calculate tilt from upright
+        Vector3 up = GlobalTransform.Basis.Y;
+        TiltAngle = Mathf.RadToDeg(Mathf.Acos(Mathf.Clamp(up.Dot(Vector3.Up), -1f, 1f)));
+        TiltDirection = new Vector3(up.X, 0, up.Z).Normalized();
+    }
+
+    /// <summary>
+    /// Build a text description of the body's current state for the LLM.
+    /// </summary>
+    public string GetSensoryState()
+    {
+        var lines = new List<string>();
+        lines.Add("=== BODY STATE ===");
+        lines.Add($"Position: x={BodyPosition.X:F1} y={BodyPosition.Y:F1} z={BodyPosition.Z:F1}");
+        lines.Add($"Velocity: x={BodyVelocity.X:F1} y={BodyVelocity.Y:F1} z={BodyVelocity.Z:F1}");
+        lines.Add($"Angular velocity: x={AngularVel.X:F1} y={AngularVel.Y:F1} z={AngularVel.Z:F1}");
+        lines.Add($"On ground: {OnGround}");
+        lines.Add($"Tilt: {TiltAngle:F1} degrees toward ({TiltDirection.X:F2}, {TiltDirection.Z:F2})");
+
+        // Vision
+        lines.Add("=== VISION ===");
+        if (_rayForward.IsColliding())
+            lines.Add($"Forward: object at distance {GlobalPosition.DistanceTo(_rayForward.GetCollisionPoint()):F1}m");
+        else
+            lines.Add("Forward: clear (10m+)");
+
+        if (_rayLeft.IsColliding())
+            lines.Add($"Left: object at distance {GlobalPosition.DistanceTo(_rayLeft.GetCollisionPoint()):F1}m");
+        else
+            lines.Add("Left: clear");
+
+        if (_rayRight.IsColliding())
+            lines.Add($"Right: object at distance {GlobalPosition.DistanceTo(_rayRight.GetCollisionPoint()):F1}m");
+        else
+            lines.Add("Right: clear");
+
+        // Height above ground
+        if (_rayDown.IsColliding())
+            lines.Add($"Height above ground: {GlobalPosition.DistanceTo(_rayDown.GetCollisionPoint()):F2}m");
+        else
+            lines.Add("Height above ground: >2m (airborne)");
+
+        return string.Join("\n", lines);
+    }
+
+    /// <summary>
+    /// Apply motor commands from the LLM as forces/torques on the body.
+    /// </summary>
+    public void ApplyMotorCommands(float forwardForce, float rightForce, float upForce, float torqueY)
+    {
+        // Apply forces relative to body orientation
+        Vector3 forward = -GlobalTransform.Basis.Z;
+        Vector3 right = GlobalTransform.Basis.X;
+
+        ApplyCentralForce(forward * forwardForce * 20f);
+        ApplyCentralForce(right * rightForce * 20f);
+        ApplyCentralForce(Vector3.Up * upForce * 30f);
+        ApplyTorque(new Vector3(0, torqueY * 5f, 0));
+    }
+}

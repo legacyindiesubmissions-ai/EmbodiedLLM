@@ -1,0 +1,7 @@
+[20:40:06.319] === EMBODIED LLM EXPERIMENT START ===
+[20:40:06.331] Cycle interval: 2s
+[20:40:06.331] LLM server: http://127.0.0.1:8078
+[20:41:57.746] [Cycle 1] State: pos=(3.7,0.5,0.0) tilt=83deg ground=True | Action: Lhip=0.00 Lknee=0.00 Rhip=0.00 Rknee=0.00 Lshldr=0.00 Rshldr=0.00 lean=0.00 twist=0.00
+[20:43:50.773] [Cycle 2] State: pos=(5.2,0.5,0.0) tilt=83deg ground=True | Action: Lhip=0.00 Lknee=0.00 Rhip=0.00 Rknee=0.00 Lshldr=0.00 Rshldr=0.00 lean=0.00 twist=0.10
+[20:45:39.217] [Cycle 3] State: pos=(5.1,0.2,0.4) tilt=89deg ground=False | Action: Lhip=0.10 Lknee=0.00 Rhip=0.00 Rknee=0.00 Lshldr=0.00 Rshldr=0.00 lean=0.00 twist=0.00
+[20:47:34.024] [Cycle 4] State: pos=(5.1,0.2,0.4) tilt=90deg ground=False | Action: Lhip=-0.20 Lknee=0.50 Rhip=0.20 Rknee=0.50 Lshldr=0.00 Rshldr=0.00 lean=0.00 twist=0.00

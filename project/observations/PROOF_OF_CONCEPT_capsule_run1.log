@@ -1,0 +1,41 @@
+[20:07:08.555] === EMBODIED LLM EXPERIMENT START ===
+[20:07:08.566] Cycle interval: 2s
+[20:07:08.566] LLM server: http://127.0.0.1:8078
+[20:07:26.137] [Cycle 1] State: pos=(0.0,0.7,0.0) tilt=0deg ground=True | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:07:58.713] [Cycle 2] State: pos=(0.0,0.7,-0.0) tilt=0deg ground=True | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:08:35.236] [Cycle 3] State: pos=(0.0,0.7,-0.0) tilt=0deg ground=True | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:09:06.859] [Cycle 4] State: pos=(0.0,0.7,-0.0) tilt=0deg ground=True | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:09:37.782] [Cycle 5] State: pos=(0.0,0.7,-0.0) tilt=0deg ground=True | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:10:08.592] [Cycle 6] State: pos=(0.0,0.7,-0.0) tilt=0deg ground=True | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:10:39.722] [Cycle 7] State: pos=(0.0,0.7,-0.0) tilt=1deg ground=True | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:11:16.973] [Cycle 8] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:12:01.294] [Cycle 9] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.80 right=0.00 up=0.00 turn=0.00
+[20:12:41.638] [Cycle 10] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:13:26.361] [Cycle 11] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=-0.10
+[20:14:10.717] [Cycle 12] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:14:46.758] [Cycle 13] State: pos=(-0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:15:22.334] [Cycle 14] State: pos=(-0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=-1.00 up=0.00 turn=0.00
+[20:16:00.466] [Cycle 15] State: pos=(-0.4,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:16:34.450] [Cycle 16] State: pos=(-0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:17:07.573] [Cycle 17] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.80 right=-0.20 up=0.00 turn=0.00
+[20:17:41.089] [Cycle 18] State: pos=(-0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:18:10.761] [Cycle 19] State: pos=(-0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:18:39.964] [Cycle 20] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.20 right=0.20 up=0.00 turn=0.00
+[20:19:13.416] [Cycle 21] State: pos=(0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-0.10 up=0.00 turn=0.00
+[20:19:50.590] [Cycle 22] State: pos=(0.0,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-0.30 up=0.00 turn=0.00
+[20:20:23.662] [Cycle 23] State: pos=(-0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-0.20 up=0.00 turn=0.00
+[20:21:00.628] [Cycle 24] State: pos=(-0.2,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:21:47.555] [Cycle 25] State: pos=(-0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-0.80 up=0.00 turn=0.00
+[20:22:36.610] [Cycle 26] State: pos=(-0.3,0.3,-0.9) tilt=90deg ground=False | Action: fwd=-0.50 right=0.00 up=0.00 turn=0.00
+[20:23:25.666] [Cycle 27] State: pos=(-0.6,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:24:14.619] [Cycle 28] State: pos=(-0.4,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:25:02.769] [Cycle 29] State: pos=(-0.2,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:25:49.214] [Cycle 30] State: pos=(0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-0.50 up=0.00 turn=0.00
+[20:26:36.498] [Cycle 31] State: pos=(-0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-0.30 up=0.00 turn=0.00
+[20:27:29.563] [Cycle 32] State: pos=(-0.2,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=-1.00 up=0.00 turn=0.00
+[20:28:20.707] [Cycle 33] State: pos=(-0.4,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.80 right=-1.00 up=0.00 turn=0.00
+[20:28:54.495] [Cycle 34] State: pos=(-0.2,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=0.00 up=0.00 turn=0.00
+[20:29:27.059] [Cycle 35] State: pos=(0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=0.00
+[20:30:00.616] [Cycle 36] State: pos=(0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.20 right=0.10 up=0.00 turn=0.00
+[20:30:24.316] [Cycle 37] State: pos=(0.1,0.3,-0.9) tilt=90deg ground=False | Action: fwd=1.00 right=-1.00 up=0.00 turn=0.00
+[20:31:03.041] [Cycle 38] State: pos=(-0.4,0.3,-0.9) tilt=90deg ground=False | Action: fwd=0.50 right=0.00 up=0.00 turn=-0.10
